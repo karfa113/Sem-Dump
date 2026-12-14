@@ -1,0 +1,2 @@
+# Keep the Git hooks LF-only: a CRLF shebang stops them running on Windows.
+.githooks/* text eol=lf

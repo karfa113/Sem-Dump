@@ -43,6 +43,7 @@
 |---|---|
 | **Finder-style browsing** | Blue Mac-style folders for Sem1 to Sem8. Open them, nest them as deep as you like, go back, use breadcrumbs. |
 | **Preview in the page** | PDFs, images (JPG, PNG, GIF, WebP, SVG) and text files open inside the window. Everything else downloads. |
+| **Picks up where you left off** | Reopening a PDF jumps back to the page and spot you stopped on, on desktop and phone. |
 | **One-click download** | Every preview has an orange **Download** button. |
 | **Search everything** | One search box looks through the names of every file and folder, in every semester. |
 | **Grid or list** | Icon view with thumbnails, or a tidy list with size and date. Your choice is remembered. |
@@ -179,7 +180,15 @@ You do not need a server, a database or a build tool. It is just files.
 | You are on | Do this |
 |---|---|
 | **GitHub website** (or your phone) | **Add file › Upload files** into `notes/SemX/...`. The workflow updates the index in about a minute. |
-| **Your computer** | Drop files into `notes/`, run `python3 update.py`, then commit and push. |
+| **Your computer** | Drop files into `notes/`, then commit and push. The pre-commit hook below rebuilds the index for you. |
+
+**Optional pre-commit hook.** This repo includes one in `.githooks/` that runs `update.py` whenever you commit changes under `notes/`. Enable it once per clone:
+
+```bash
+git config core.hooksPath .githooks
+```
+
+It keeps `manifest.json` in the same commit as your notes, so the GitHub workflow has nothing to commit back and you never have to pull its "Update notes index" commits before pushing again. On macOS or Linux, also run `chmod +x .githooks/pre-commit`.
 
 ### Preview on your computer
 

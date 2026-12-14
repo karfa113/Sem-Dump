@@ -1,0 +1,19 @@
+#!/bin/sh
+# Rebuild manifest.json from notes/ before every commit, so the GitHub
+# workflow finds nothing to commit back to main and you never have to pull
+# its "Update notes index" commits.
+# Enable once per clone: git config core.hooksPath .githooks
+
+# Only when notes/ or the index itself is part of this commit.
+git diff --cached --name-only -- notes manifest.json | grep -q . || exit 0
+
+if command -v python3 >/dev/null 2>&1; then PY=python3
+elif command -v python >/dev/null 2>&1; then PY=python
+elif command -v py >/dev/null 2>&1; then PY=py
+else
+  echo "pre-commit: Python not found; manifest.json was not updated" >&2
+  exit 0
+fi
+
+"$PY" update.py || exit 1
+git add manifest.json

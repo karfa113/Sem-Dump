@@ -1,6 +1,6 @@
-/* Sem Dump — mobile-friendly PDF viewer (PDF.js, self-hosted in /vendor/pdfjs).
+/* Sem Dump — PDF viewer (PDF.js, self-hosted in /vendor/pdfjs).
    Vertical scroll through every page, pinch-to-zoom, double-tap zoom, page counter,
-   remembers where you stopped reading. */
+   remembers where you stopped reading (per file, on every device). */
 let pdfjsP;
 function loadPdfjs() {
   if (!pdfjsP) pdfjsP = import('./vendor/pdfjs/pdf.min.mjs').then((m) => {
@@ -11,8 +11,23 @@ function loadPdfjs() {
 }
 
 const KEY = 'semdump.pdfpos';
-const readPos = (u) => { try { return (JSON.parse(localStorage.getItem(KEY)) || {})[u] || null; } catch { return null; } };
-const savePos = (u, v) => { try { const o = JSON.parse(localStorage.getItem(KEY)) || {}; o[u] = v; const ks = Object.keys(o); if (ks.length > 60) delete o[ks[0]]; localStorage.setItem(KEY, JSON.stringify(o)); } catch {} };
+const MAX_POS = 60;
+const readAllPos = () => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch { return {}; } };
+const readPos = (u) => { const v = readAllPos()[u]; return v && typeof v.p === 'number' ? v : null; };
+/* When the store is full, drop the least recently read PDFs (not just the
+   first key), so a file you return to often never loses its place. */
+const savePos = (u, v) => {
+  try {
+    const o = readAllPos();
+    o[u] = { p: v.p, f: v.f, t: Date.now() };
+    const ks = Object.keys(o);
+    if (ks.length > MAX_POS) {
+      ks.sort((a, b) => ((o[a] && o[a].t) || 0) - ((o[b] && o[b].t) || 0))
+        .slice(0, ks.length - MAX_POS).forEach((k) => delete o[k]);
+    }
+    localStorage.setItem(KEY, JSON.stringify(o));
+  } catch {}
+};
 
 export function mountPdf(stage, url, name, { onFail } = {}) {
   stage.innerHTML =
@@ -97,14 +112,23 @@ export function mountPdf(stage, url, name, { onFail } = {}) {
     const max = scroller.scrollHeight - scroller.clientHeight;
     prog.style.width = (max > 0 ? (scroller.scrollTop / max) * 100 : 0) + '%';
   }
-  let saveT;
+  /* Remember where the reader stopped. Saves are debounced while scrolling and
+     flushed when the preview closes or the tab is hidden, so the last page is
+     never lost to the debounce. */
+  let saveT = null;
+  const remember = () => {
+    if (dead || !doc || !pages[cur - 1]) return;
+    const t = pages[cur - 1];
+    savePos(url, { p: cur, f: Math.max(0, Math.min(1, (scroller.scrollTop - t.el.offsetTop) / Math.max(1, t.h))) });
+  };
+  const flushPos = () => { if (saveT) { clearTimeout(saveT); saveT = null; } remember(); };
+  const onHide = () => { if (document.visibilityState === 'hidden') flushPos(); };
+  window.addEventListener('pagehide', flushPos);
+  document.addEventListener('visibilitychange', onHide);
   scroller.addEventListener('scroll', () => {
     updateCount();
     clearTimeout(saveT);
-    saveT = setTimeout(() => {
-      if (dead || !doc || !pages[cur - 1]) return;
-      savePos(url, { p: cur, f: (scroller.scrollTop - pages[cur - 1].el.offsetTop) / Math.max(1, pages[cur - 1].h) });
-    }, 400);
+    saveT = setTimeout(() => { saveT = null; remember(); }, 400);
   }, { passive: true });
 
   /* zoom, keeping the point under (cx,cy) stable */
@@ -211,10 +235,13 @@ export function mountPdf(stage, url, name, { onFail } = {}) {
       } })();
       prog.style.width = '0%';
       const saved = readPos(url);
-      if (saved && saved.p > 1 && saved.p <= pages.length) {
-        const t = pages[saved.p - 1]; scroller.scrollTop = t.el.offsetTop + (saved.f || 0) * t.h - 8;
-        const toast = document.createElement('div'); toast.className = 'pdfv-toast'; toast.textContent = 'Resumed at page ' + saved.p;
-        root.appendChild(toast); setTimeout(() => toast.remove(), 2200);
+      if (saved && saved.p <= pages.length && (saved.p > 1 || (saved.f || 0) > 0.02)) {
+        const t = pages[saved.p - 1];
+        scroller.scrollTop = t.el.offsetTop + (Math.max(0, Math.min(1, saved.f || 0)) * t.h) - 8;
+        if (saved.p > 1) {
+          const toast = document.createElement('div'); toast.className = 'pdfv-toast'; toast.textContent = 'Resumed at page ' + saved.p;
+          root.appendChild(toast); setTimeout(() => toast.remove(), 2200);
+        }
       }
       updateCount();
     } catch (e) {
@@ -224,5 +251,11 @@ export function mountPdf(stage, url, name, { onFail } = {}) {
     }
   })();
 
-  return () => { dead = true; ro.disconnect(); io && io.disconnect(); try { task && task.destroy(); } catch {} };
+  return () => {
+    flushPos();
+    dead = true;
+    window.removeEventListener('pagehide', flushPos);
+    document.removeEventListener('visibilitychange', onHide);
+    ro.disconnect(); io && io.disconnect(); try { task && task.destroy(); } catch {}
+  };
 }
