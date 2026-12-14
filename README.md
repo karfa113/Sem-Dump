@@ -43,7 +43,7 @@
 |---|---|
 | **Finder-style browsing** | Blue Mac-style folders for Sem1 to Sem8. Open them, nest them as deep as you like, go back, use breadcrumbs. |
 | **Preview in the page** | PDFs, images (JPG, PNG, GIF, WebP, SVG) and text files open inside the window. Everything else downloads. |
-| **Picks up where you left off** | Reopening a PDF jumps back to the page and spot you stopped on, on desktop and phone. |
+| **Picks up where you left off** | Reopening a PDF on a phone or tablet jumps back to the page you stopped on. |
 | **One-click download** | Every preview has an orange **Download** button. |
 | **Search everything** | One search box looks through the names of every file and folder, in every semester. |
 | **Grid or list** | Icon view with thumbnails, or a tidy list with size and date. Your choice is remembered. |

@@ -1,6 +1,6 @@
 /* Sem Dump — PDF viewer (PDF.js, self-hosted in /vendor/pdfjs).
    Vertical scroll through every page, pinch-to-zoom, double-tap zoom, page counter,
-   remembers where you stopped reading (per file, on every device). */
+   remembers where you stopped reading (per file, on phones and tablets). */
 let pdfjsP;
 function loadPdfjs() {
   if (!pdfjsP) pdfjsP = import('./vendor/pdfjs/pdf.min.mjs').then((m) => {

@@ -175,19 +175,19 @@ async function renderPreview(file, folder) {
   if (k === 'pdf') {
     const frame = () => '<iframe title="' + esc(file.name) + '" src="' + url + '#view=FitH"></iframe>';
     const showFrame = () => { if (alive()) stage.innerHTML = frame(); };
-    const smallScreen = matchMedia('(max-width: 760px), (pointer: coarse)').matches;
-    /* The in-page PDF.js viewer remembers the reading position, so web mode
-       uses it too. Phones/tablets need it anyway: native iframes only show page 1. */
-    const fallback = () => {
-      if (!alive()) return;
-      if (pdfCleanup) { try { pdfCleanup(); } catch {} pdfCleanup = null; }
-      if (!smallScreen) { showFrame(); return; }
-      stage.innerHTML = '<div class="nofile">Could not display this PDF here.<br><a class="btn-dl" href="' + url + '" target="_blank" rel="noopener">Open in new tab</a></div>';
-    };
-    import('./pdfviewer.js?v=4').then((m) => {
-      if (!alive()) return;
-      pdfCleanup = m.mountPdf(stage, url, file.name, { onFail: fallback });
-    }).catch(fallback);
+    if (matchMedia('(max-width: 760px), (pointer: coarse)').matches) {
+      /* phones/tablets: native iframes only show page 1 — use the in-page PDF.js viewer */
+      import('./pdfviewer.js?v=4').then((m) => {
+        if (!alive()) return;
+        pdfCleanup = m.mountPdf(stage, url, file.name, {
+          onFail: () => {
+            if (alive()) stage.innerHTML = '<div class="nofile">Could not display this PDF here.<br><a class="btn-dl" href="' + url + '" target="_blank" rel="noopener">Open in new tab</a></div>';
+          },
+        });
+      }).catch(() => { showFrame(); });
+    } else {
+      stage.innerHTML = frame();
+    }
   } else if (k === 'img') {
     stage.innerHTML = '<img src="' + url + '" alt="' + esc(file.name) + '">';
   } else if (k === 'txt') {
