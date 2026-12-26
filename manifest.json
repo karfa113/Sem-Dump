@@ -999,6 +999,20 @@
      ]
     },
     {
+     "name": "Industrial Management",
+     "type": "folder",
+     "children": [
+      {
+       "name": "Suggestion Solved.pdf",
+       "type": "file",
+       "ext": "pdf",
+       "size": 2736213,
+       "mtime": 1798258251,
+       "path": "notes/Semester 5/Industrial Management/Suggestion Solved.pdf"
+      }
+     ]
+    },
+    {
      "name": "OOPS",
      "type": "folder",
      "children": [
