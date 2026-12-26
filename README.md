@@ -48,7 +48,7 @@
 | **Search everything** | One search box looks through the names of every file and folder, in every semester. |
 | **Grid or list** | Icon view with thumbnails, or a tidy list with size and date. Your choice is remembered. |
 | **Links inside folders** | Drop in a YouTube playlist, a Drive folder or any website as a clickable link. |
-| **Live stats** | File, folder and link counts, total size and last update, plus GitHub stars and contributors. |
+| **About page** | The lower-left **About** button opens a page with file, folder and link counts, total size and last update, GitHub stars and contributors, plus the "Built by" links. |
 | **Contribute button** | Opens GitHub's upload page for the folder you are looking at. |
 | **Shareable links** | Every folder and file has its own address you can send to a friend. |
 | **Works on phones** | The layout adapts to any screen size. |
@@ -90,12 +90,13 @@
 1. Pick a semester in the sidebar, or double-click a folder (tap it on a phone).
 2. Keep going into subfolders. The breadcrumb bar at the top takes you back to any level.
 3. Double-click a file to preview it. Press **Download** to save it.
+4. Click **About** at the bottom left of the sidebar for library stats, credits and links.
 
 **Window buttons**
 
 | Button | What it does |
 |---|---|
-| Red | Closes the file preview |
+| Red | Closes the file preview, or the About page |
 | Yellow | Goes back to the home screen |
 | Green | Makes the window fullscreen, and back again |
 
@@ -104,7 +105,7 @@
 | Key | Action |
 |---|---|
 | `/` | Jump to the search box |
-| `Esc` | Close the preview or dialog, or leave the search box |
+| `Esc` | Close the preview, About page or dialog, or leave the search box |
 | `←` `→` | Previous or next file while previewing |
 | `Enter` | Open the selected item |
 
@@ -161,7 +162,7 @@ You do not need a server, a database or a build tool. It is just files.
    };
    ```
 
-4. **Add your name and links** for the footer in `profile.js`. Leave any field as `""` to hide it.
+4. **Add your name and links** for the About page in `profile.js`. Leave any field as `""` to hide it.
 
    ```js
    window.NOTES_PROFILE = {
@@ -306,7 +307,7 @@ If the workflow fails to push, go to **Settings › Actions › General › Work
 </details>
 
 <details>
-<summary><b>The stats bar is missing, or has no stars</b></summary>
+<summary><b>The About page has no stars</b></summary>
 
 Replace `index.html`, `style.css` and `app.js` together, then hard-refresh. Stars and contributors only show once `config.js` is filled in, and only when GitHub can be reached. They are cached for an hour.
 

@@ -29,7 +29,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=6">
+<link rel="stylesheet" href="style.css?v=7">
 </head>
 <body>
 
@@ -65,6 +65,12 @@
       </div>
       <div class="side-label">Favorites</div>
       <nav id="side"></nav>
+      <div class="side-foot">
+        <button class="about-btn" id="btnAbout" title="About Sem Dump" aria-label="About Sem Dump">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>
+          <span>About</span>
+        </button>
+      </div>
     </aside>
 
     <div class="content">
@@ -136,18 +142,40 @@
         </div>
         <div class="pv-stage" id="pvStage"></div>
       </div>
+
+      <!-- About page -->
+      <section class="about" id="about" hidden>
+        <div class="about-bar">
+          <button class="tb" id="abBack" title="Back to notes" aria-label="Back to notes">
+            <svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>
+          </button>
+          <div class="about-title">About</div>
+        </div>
+        <div class="about-body" id="aboutBody">
+          <div class="about-hero">
+            <svg class="folder" aria-hidden="true"><use href="#i-folder"/></svg>
+            <div>
+              <h2>Sem Dump</h2>
+              <p>Browse, preview and download notes for every semester. Got notes that could help others? Add them to the repo in a few clicks.</p>
+            </div>
+          </div>
+          <section class="about-section">
+            <h3>Library</h3>
+            <div class="about-stats" id="aboutStats"></div>
+          </section>
+          <section class="about-section" id="aboutBuiltBy" hidden>
+            <h3>Built by</h3>
+            <div class="about-credit" id="aboutCredit"></div>
+          </section>
+        </div>
+      </section>
     </div>
 
   </section>
-
-  <div class="foot">
-    <div class="credit stats" id="stats" hidden></div>
-    <footer class="credit" id="credit" hidden></footer>
-  </div>
 </main>
 
 <script src="config.js?v=3"></script>
 <script src="profile.js?v=3"></script>
-<script src="app.js?v=9"></script>
+<script src="app.js?v=10"></script>
 </body>
 </html>

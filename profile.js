@@ -1,5 +1,5 @@
-/* Your details for the "Built by" bar under the window.
-   Leave a field as "" to hide that icon. */
+/* Your details for the "Built by" section on the About page.
+   Leave a field as "" to hide that link. */
 window.NOTES_PROFILE = {
   name: "Monojit Karfa",
   instagram: "wl_monojit",   

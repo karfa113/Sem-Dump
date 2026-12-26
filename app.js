@@ -10,6 +10,8 @@ const MINI_FOLDER = '<svg class="mini"><use href="#i-folder"/></svg>';
 let root = null;
 let query = '';
 let selected = null;
+let aboutReturn = '/';              // hash to restore when leaving the About page
+const isAbout = () => !$('#about').hidden;
 
 /* ───────── helpers ───────── */
 const enc = (p) => p.split('/').map(encodeURIComponent).join('/');
@@ -53,6 +55,9 @@ function allFiles(node, out = []) {
 function render() {
   if (!root) return;
   let segs = segsFromHash();
+  if (segs.length === 1 && segs[0] === 'about') { renderAboutView(); return; }
+  $('#about').hidden = true;
+  $('#btnAbout').classList.remove('active');
   let hit = resolve(segs);
   if (!hit) { go([]); return; }
   if (hit.node.type === 'link') { go(segs.slice(0, -1)); return; }
@@ -73,11 +78,34 @@ function render() {
 }
 
 function renderSide(folderSegs) {
-  const home = '<button class="side-item ' + (folderSegs.length === 0 ? 'active' : '') + '" data-go="">' + MINI_FOLDER + 'All Notes</button>';
+  const home = '<button class="side-item ' + (folderSegs && folderSegs.length === 0 ? 'active' : '') + '" data-go="">' + MINI_FOLDER + 'All Notes</button>';
   const sems = root.children.filter((c) => c.type === 'folder').map((c) =>
-    '<button class="side-item ' + (folderSegs[0] === c.name ? 'active' : '') + '" data-go="' + esc(c.name) + '">' + MINI_FOLDER + esc(c.name) + '</button>'
+    '<button class="side-item ' + (folderSegs && folderSegs[0] === c.name ? 'active' : '') + '" data-go="' + esc(c.name) + '">' + MINI_FOLDER + esc(c.name) + '</button>'
   ).join('');
   $('#side').innerHTML = home + sems;
+}
+
+/* ───────── about page ───────── */
+function renderAboutView() {
+  renderPreview(null, root);
+  renderSide(null);
+  $('#btnAbout').classList.add('active');
+  $('#title').textContent = 'About';
+  document.title = 'About — Sem Dump';
+  $('#about').hidden = false;
+}
+
+function openAbout() {
+  if (segsFromHash()[0] === 'about') return;
+  if (!$('#contrib').hidden) closeContrib();
+  aboutReturn = location.hash || '/';
+  go(['about']);
+}
+
+function closeAbout() {
+  const back = aboutReturn && aboutReturn !== '#/about' ? aboutReturn : '/';
+  aboutReturn = '/';
+  location.hash = back;
 }
 
 function renderCrumbs(folderSegs) {
@@ -258,7 +286,9 @@ $('#btnFwd').addEventListener('click', () => history.forward());
 
 $('#btnHome').addEventListener('click', () => { query = ''; $('#q').value = ''; go([]); });
 $('#btnMax').addEventListener('click', () => $('#win').classList.toggle('max'));
-$('#btnClose').addEventListener('click', closePreview);
+$('#btnAbout').addEventListener('click', openAbout);
+$('#abBack').addEventListener('click', closeAbout);
+$('#btnClose').addEventListener('click', () => isAbout() ? closeAbout() : closePreview());
 $('#pvBack').addEventListener('click', closePreview);
 $('#pvPrev').addEventListener('click', () => { const p = $('#preview')._prev; if (p) go(p.path.split('/').slice(1)); });
 $('#pvNext').addEventListener('click', () => { const p = $('#preview')._next; if (p) go(p.path.split('/').slice(1)); });
@@ -272,17 +302,22 @@ function closePreview() {
 document.addEventListener('keydown', (e) => {
   if (e.target.tagName === 'INPUT') { if (e.key === 'Escape') e.target.blur(); return; }
   const pv = $('#preview');
-  if (e.key === 'Escape') { if (!$('#contrib').hidden) { closeContrib(); return; } closePreview(); }
+  if (e.key === 'Escape') {
+    if (!$('#contrib').hidden) { closeContrib(); return; }
+    if (isAbout()) { closeAbout(); return; }
+    closePreview();
+  }
   if (!pv.hidden && e.key === 'ArrowLeft' && pv._prev) go(pv._prev.path.split('/').slice(1));
   if (!pv.hidden && e.key === 'ArrowRight' && pv._next) go(pv._next.path.split('/').slice(1));
-  if (e.key === 'Enter' && selected && pv.hidden) openItem(selected);
-  if (e.key === '/' ) { e.preventDefault(); $('#q').focus(); }
+  if (e.key === 'Enter' && selected && pv.hidden && !isAbout()) openItem(selected);
+  if (e.key === '/' && !isAbout()) { e.preventDefault(); $('#q').focus(); }
 });
 
 window.addEventListener('hashchange', render);
 
 /* ───────── contribute ───────── */
 function currentFolderSegs() {
+  if (isAbout()) return [];
   const segs = segsFromHash();
   const hit = resolve(segs);
   return hit && hit.node.type === 'file' ? segs.slice(0, -1) : segs;
@@ -301,13 +336,16 @@ function openContrib() {
   $('#contrib').hidden = false;
   $('#cUpload').focus();
 }
-function closeContrib() { $('#contrib').hidden = true; $('#btnContrib').focus(); }
+function closeContrib() {
+  $('#contrib').hidden = true;
+  (isAbout() ? $('#btnContrib2') || $('#btnContrib') : $('#btnContrib')).focus();
+}
 $('#btnContrib').addEventListener('click', openContrib);
 $('#cClose').addEventListener('click', closeContrib);
 $('#contrib').addEventListener('click', (e) => { if (e.target.id === 'contrib') closeContrib(); });
 ['#cUpload', '#cRepo'].forEach((id) => $(id).addEventListener('click', (e) => { if ($(id).getAttribute('href') === '#') e.preventDefault(); }));
 
-/* ───────── stats pill ───────── */
+/* ───────── about stats ───────── */
 function treeStats(node) {
   const s = { files: 0, folders: 0, links: 0, size: 0, latest: 0 };
   (function walk(n) {
@@ -355,19 +393,8 @@ async function githubStats(cfg) {
 
 function renderStats() {
   if (!root) return;
-  let box = $('#stats');
-  if (!box) {                       // older index.html: build the spot ourselves
-    box = document.createElement('div');
-    box.className = 'credit stats'; box.id = 'stats';
-    let foot = $('.foot');
-    if (!foot) {
-      foot = document.createElement('div'); foot.className = 'foot';
-      const cr = $('#credit');
-      if (cr && cr.parentNode) { cr.parentNode.insertBefore(foot, cr); foot.appendChild(cr); }
-      else ($('.stage') || document.body).appendChild(foot);
-    }
-    foot.insertBefore(box, foot.firstChild);
-  }
+  const box = $('#aboutStats');
+  if (!box) return;
   const s = treeStats(root);
   const chip = (id, n, label, opt) => '<span class="chip' + (opt ? ' opt' : '') + '"><b id="' + id + '">0</b>' + label + '</span>';
   box.innerHTML =
@@ -378,27 +405,28 @@ function renderStats() {
     (s.latest ? '<span class="chip opt">updated <b>' + fmtDate(s.latest) + '</b></span>' : '') +
     '<span id="stGh"></span>' +
     '<button class="btn-contrib" id="btnContrib2"><svg viewBox="0 0 24 24"><path d="M12 16V5M7 9l5-5 5 5M5 20h14"/></svg><span>Contribute</span></button>';
-  box.hidden = false;
   countUp($('#stFiles'), s.files); countUp($('#stFolders'), s.folders);
   if (s.links) countUp($('#stLinks'), s.links);
   $('#btnContrib2').addEventListener('click', openContrib);
 
+  const gh = $('#stGh');
   const cfg = window.NOTES_CONFIG || {};
-  if (cfg.githubUser && cfg.repo && !/^YOUR_/.test(cfg.githubUser + cfg.repo)) {
+  if (gh && cfg.githubUser && cfg.repo && !/^YOUR_/.test(cfg.githubUser + cfg.repo)) {
     githubStats(cfg).then((g) => {
+      if (!gh.isConnected) return;
       const star = '<svg viewBox="0 0 24 24"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg>';
-      $('#stGh').innerHTML =
+      gh.innerHTML =
         '<span class="chip">' + star + '<b>' + g.stars + '</b>' + (g.stars === 1 ? 'star' : 'stars') + '</span>' +
-        (g.contributors ? ' <span class="chip opt"><b>' + g.contributors + '</b>' + (g.contributors === 1 ? 'contributor' : 'contributors') + '</span>' : '');
+        (g.contributors ? '<span class="chip opt"><b>' + g.contributors + '</b>' + (g.contributors === 1 ? 'contributor' : 'contributors') + '</span>' : '');
     }).catch(() => {});
   }
 }
 
-/* ───────── built-by bar ───────── */
+/* ───────── about credit ───────── */
 (function renderCredit() {
   const p = window.NOTES_PROFILE;
-  const box = $('#credit');
-  if (!p || !p.name) return;
+  const box = $('#aboutCredit');
+  if (!p || !p.name || !box) return;
   const clean = (v) => String(v || '').trim().replace(/^@/, '');
   const url = (v, base) => /^https?:\/\//i.test(v) ? v : base + encodeURIComponent(v);
   const fill = (d) => '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="' + d + '"/></svg>';
@@ -415,11 +443,10 @@ function renderStats() {
     p.github && ['GitHub', 'github', url(clean(p.github), 'https://github.com/')],
     p.email && ['Email', 'email', 'mailto:' + String(p.email).trim()]
   ].filter(Boolean);
-  box.innerHTML = '<span>Built by <b>' + esc(p.name) + '</b></span>' + (links.length
-    ? '<span class="sep"></span><span class="links">' + links.map((l) =>
-        '<a href="' + esc(l[2]) + '" target="_blank" rel="noopener noreferrer" aria-label="' + l[0] + '" title="' + l[0] + '">' + ICONS[l[1]] + '</a>').join('') + '</span>'
-    : '');
-  box.hidden = false;
+  box.innerHTML = '<span>Built by <b>' + esc(p.name) + '</b></span>' + links.map((l) =>
+    '<a class="about-link" href="' + esc(l[2]) + '" target="_blank" rel="noopener noreferrer" aria-label="' + l[0] + '" title="' + l[0] + '">' + ICONS[l[1]] + '<span>' + l[0] + '</span></a>'
+  ).join('');
+  $('#aboutBuiltBy').hidden = false;
 })();
 
 /* ───────── boot ───────── */
