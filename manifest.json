@@ -819,6 +819,46 @@
      "type": "folder",
      "children": [
       {
+       "name": "MODULE 1.pdf",
+       "type": "file",
+       "ext": "pdf",
+       "size": 4391235,
+       "mtime": 1798257925,
+       "path": "notes/Semester 5/Artificial Intelligence/MODULE 1.pdf"
+      },
+      {
+       "name": "MODULE 2.pdf",
+       "type": "file",
+       "ext": "pdf",
+       "size": 4142407,
+       "mtime": 1798257934,
+       "path": "notes/Semester 5/Artificial Intelligence/MODULE 2.pdf"
+      },
+      {
+       "name": "MODULE 3.pdf",
+       "type": "file",
+       "ext": "pdf",
+       "size": 4119443,
+       "mtime": 1798257943,
+       "path": "notes/Semester 5/Artificial Intelligence/MODULE 3.pdf"
+      },
+      {
+       "name": "MODULE 4.pdf",
+       "type": "file",
+       "ext": "pdf",
+       "size": 3906913,
+       "mtime": 1798257950,
+       "path": "notes/Semester 5/Artificial Intelligence/MODULE 4.pdf"
+      },
+      {
+       "name": "MODULE 5.pdf",
+       "type": "file",
+       "ext": "pdf",
+       "size": 5529291,
+       "mtime": 1798257958,
+       "path": "notes/Semester 5/Artificial Intelligence/MODULE 5.pdf"
+      },
+      {
        "name": "QB Solved.pdf",
        "type": "file",
        "ext": "pdf",
@@ -915,6 +955,22 @@
        "size": 4807120,
        "mtime": 1795793820,
        "path": "notes/Semester 5/Compiler Design/QB MODULE 3.pdf"
+      },
+      {
+       "name": "QB MODULE 4.pdf",
+       "type": "file",
+       "ext": "pdf",
+       "size": 5412602,
+       "mtime": 1798257820,
+       "path": "notes/Semester 5/Compiler Design/QB MODULE 4.pdf"
+      },
+      {
+       "name": "QB MODULE 5,6,7.pdf",
+       "type": "file",
+       "ext": "pdf",
+       "size": 21618474,
+       "mtime": 1798257893,
+       "path": "notes/Semester 5/Compiler Design/QB MODULE 5,6,7.pdf"
       },
       {
        "name": "Runtime Environments.pdf",
