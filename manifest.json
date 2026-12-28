@@ -819,46 +819,6 @@
      "type": "folder",
      "children": [
       {
-       "name": "MODULE 1.pdf",
-       "type": "file",
-       "ext": "pdf",
-       "size": 4391235,
-       "mtime": 1798257925,
-       "path": "notes/Semester 5/Artificial Intelligence/MODULE 1.pdf"
-      },
-      {
-       "name": "MODULE 2.pdf",
-       "type": "file",
-       "ext": "pdf",
-       "size": 4142407,
-       "mtime": 1798257934,
-       "path": "notes/Semester 5/Artificial Intelligence/MODULE 2.pdf"
-      },
-      {
-       "name": "MODULE 3.pdf",
-       "type": "file",
-       "ext": "pdf",
-       "size": 4119443,
-       "mtime": 1798257943,
-       "path": "notes/Semester 5/Artificial Intelligence/MODULE 3.pdf"
-      },
-      {
-       "name": "MODULE 4.pdf",
-       "type": "file",
-       "ext": "pdf",
-       "size": 3906913,
-       "mtime": 1798257950,
-       "path": "notes/Semester 5/Artificial Intelligence/MODULE 4.pdf"
-      },
-      {
-       "name": "MODULE 5.pdf",
-       "type": "file",
-       "ext": "pdf",
-       "size": 5529291,
-       "mtime": 1798257958,
-       "path": "notes/Semester 5/Artificial Intelligence/MODULE 5.pdf"
-      },
-      {
        "name": "QB Solved.pdf",
        "type": "file",
        "ext": "pdf",
@@ -1003,6 +963,54 @@
      "type": "folder",
      "children": [
       {
+       "name": "Notes M1.pdf",
+       "type": "file",
+       "ext": "pdf",
+       "size": 10141371,
+       "mtime": 1798462252,
+       "path": "notes/Semester 5/Industrial Management/Notes M1.pdf"
+      },
+      {
+       "name": "Notes M2.pdf",
+       "type": "file",
+       "ext": "pdf",
+       "size": 6558507,
+       "mtime": 1798462263,
+       "path": "notes/Semester 5/Industrial Management/Notes M2.pdf"
+      },
+      {
+       "name": "Notes M3.pdf",
+       "type": "file",
+       "ext": "pdf",
+       "size": 6916447,
+       "mtime": 1798462276,
+       "path": "notes/Semester 5/Industrial Management/Notes M3.pdf"
+      },
+      {
+       "name": "Notes M4.pdf",
+       "type": "file",
+       "ext": "pdf",
+       "size": 4682355,
+       "mtime": 1798462290,
+       "path": "notes/Semester 5/Industrial Management/Notes M4.pdf"
+      },
+      {
+       "name": "Notes M5.pdf",
+       "type": "file",
+       "ext": "pdf",
+       "size": 3733907,
+       "mtime": 1798462299,
+       "path": "notes/Semester 5/Industrial Management/Notes M5.pdf"
+      },
+      {
+       "name": "Notes M6.pdf",
+       "type": "file",
+       "ext": "pdf",
+       "size": 4388949,
+       "mtime": 1798462309,
+       "path": "notes/Semester 5/Industrial Management/Notes M6.pdf"
+      },
+      {
        "name": "Suggestion Solved.pdf",
        "type": "file",
        "ext": "pdf",
@@ -1016,6 +1024,46 @@
      "name": "OOPS",
      "type": "folder",
      "children": [
+      {
+       "name": "MODULE 1.pdf",
+       "type": "file",
+       "ext": "pdf",
+       "size": 4391235,
+       "mtime": 1798257925,
+       "path": "notes/Semester 5/OOPS/MODULE 1.pdf"
+      },
+      {
+       "name": "MODULE 2.pdf",
+       "type": "file",
+       "ext": "pdf",
+       "size": 4142407,
+       "mtime": 1798257934,
+       "path": "notes/Semester 5/OOPS/MODULE 2.pdf"
+      },
+      {
+       "name": "MODULE 3.pdf",
+       "type": "file",
+       "ext": "pdf",
+       "size": 4119443,
+       "mtime": 1798257943,
+       "path": "notes/Semester 5/OOPS/MODULE 3.pdf"
+      },
+      {
+       "name": "MODULE 4.pdf",
+       "type": "file",
+       "ext": "pdf",
+       "size": 3906913,
+       "mtime": 1798257950,
+       "path": "notes/Semester 5/OOPS/MODULE 4.pdf"
+      },
+      {
+       "name": "MODULE 5.pdf",
+       "type": "file",
+       "ext": "pdf",
+       "size": 5529291,
+       "mtime": 1798257958,
+       "path": "notes/Semester 5/OOPS/MODULE 5.pdf"
+      },
       {
        "name": "QB Solved.pdf",
        "type": "file",
